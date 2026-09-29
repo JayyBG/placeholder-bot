@@ -1,0 +1,8 @@
+{
+    "_comment": "Mirror the main's unranked client tickets (Reload casual playlists).",
+    "attributes": {
+        "/Fortnite.com/Matchmaking:Ranked": "Unranked",
+        "/Fortnite.com/Matchmaking:SquadFill": null,
+        "/Fortnite.com/Matchmaking:Microphone": "Disabled"
+    }
+}

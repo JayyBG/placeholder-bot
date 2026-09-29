@@ -1,0 +1,135 @@
+{
+  "namespace": "fn",
+  "accountId": "epic",
+  "creatorName": "Epic",
+  "mnemonic": "playlist_habanero_sunflower_squads",
+  "linkType": "BR:Playlist",
+  "metadata": {
+    "matchmakingV2": {
+      "allowSquadFillOption": true,
+      "allowJoinInProgress": false,
+      "crossplayRequired": true,
+      "maxPlayers": 52,
+      "ratingType": "ranked-blastberry-combined",
+      "maxSocialPartySize": 4,
+      "isRanked": true,
+      "maxTeamCount": 52,
+      "allowPrivateMatches": false,
+      "maxTeamSize": 4
+    },
+    "matchmakingV3": {
+      "Options": {
+        "/Fortnite.com/Matchmaking:RatingServiceType": {
+          "Default": "ranked-blastberry-combined"
+        },
+        "/Fortnite.com/Matchmaking:PlayersPerSquad": {
+          "Maximum": 4,
+          "Minimum": 4
+        },
+        "/Fortnite.com/BattleRoyale/Matchmaking:TeamSize": {
+          "Type": "Enum",
+          "Required": true,
+          "Scope": "Match",
+          "ClientAccess": "Write",
+          "ConstraintType": "None",
+          "Default": "Squad",
+          "EnumValues": {
+            "Solo": {},
+            "Squad": {},
+            "Duo": {}
+          }
+        },
+        "/Fortnite.com/Matchmaking:PlayersPerTeam": {
+          "Maximum": 4,
+          "Minimum": 1
+        },
+        "/Fortnite.com/Matchmaking:Ranked": {
+          "Default": "Ranked"
+        },
+        "/Fortnite.com/Matchmaking:SquadsPerTeam": {
+          "Maximum": 1,
+          "Minimum": 1
+        },
+        "/Fortnite.com/Matchmaking:PlayersPerMatch": {
+          "Maximum": 40,
+          "Minimum": 20
+        },
+        "/Fortnite.com/Matchmaking:MatchFill": {
+          "ClientAccess": "Read"
+        },
+        "/Fortnite.com/Matchmaking:QueueMainDuration": {
+          "Maximum": 360,
+          "Minimum": 120
+        },
+        "/Fortnite.com/Matchmaking:PartyRestriction": {
+          "Default": "Squad"
+        },
+        "/Fortnite.com/BattleRoyale/Matchmaking:BuildMode": {
+          "Type": "Enum",
+          "Required": true,
+          "Scope": "Match",
+          "ClientAccess": "Write",
+          "ConstraintType": "None",
+          "Default": "Build",
+          "EnumValues": {
+            "Zero": {},
+            "Build": {}
+          }
+        },
+        "/Fortnite.com/Matchmaking:OvertimePlayerTarget": {
+          "Minimum": 20
+        },
+        "/Fortnite.com/Matchmaking:TeamsPerMatch": {
+          "Maximum": 40,
+          "Minimum": 1
+        }
+      },
+      "Version": 0
+    },
+    "favorite_override": "experience_reload",
+    "alt_title": {
+      "de": "Team",
+      "ru": "Бои отрядов",
+      "ko": "스쿼드",
+      "zh-hant": "小隊",
+      "pt-BR": "Esquadrões",
+      "zh-hans": "小队",
+      "it": "Squadre",
+      "fr": "Sections",
+      "es": "Escuadrones",
+      "ar": "فِرق",
+      "vi": "Biệt Đội",
+      "th": "ทีม",
+      "ja": "スクワッド",
+      "id": "Skuad",
+      "pl": "Oddziały",
+      "es-419": "En escuadrón",
+      "tr": "Ekipli"
+    },
+    "play_history_override": "experience_reload",
+    "parent_experience": "experience_reload",
+    "image_url": "https://cdn2.unrealengine.com/squadssize-1920-1920x1080-4da9e2186875.jpg",
+    "product_tag": "Product.BlastBerry.Habanero",
+    "image_urls": {
+      "url_s": "https://cdn2.unrealengine.com/squadssize-480-480x270-823c15f5f2f5.jpg",
+      "url_m": "https://cdn2.unrealengine.com/squadssize-640-640x360-696ba89c81db.jpg",
+      "url_xs": "https://cdn2.unrealengine.com/squadssize-256-256x144-8dc31a6baffa.jpg",
+      "url": "https://cdn2.unrealengine.com/squadssize-1920-1920x1080-4da9e2186875.jpg"
+    },
+    "title": "Squad",
+    "matchmaking": {
+      "override_playlist": "playlist_habanero_sunflower_squads"
+    }
+  },
+  "version": 23,
+  "active": true,
+  "disabled": false,
+  "created": "2026-09-26T01:36:19.951Z",
+  "published": "2024-09-25T18:41:05.722Z",
+  "updated": "2026-09-26T01:36:19.951Z",
+  "descriptionTags": [],
+  "moderationStatus": "Unmoderated",
+  "lastActivatedDate": "2026-09-26T01:36:19.959Z",
+  "discoveryIntent": "PUBLIC",
+  "linkState": "LIVE"
+}

@@ -1,0 +1,7 @@
+discord.py>=2.4.0
+aiohttp>=3.9.0
+python-dotenv>=1.0.0
+fortnitepy>=3.6.9,<4
+# aioxmpp imports pytz but does not declare it with recent Babel releases.
+pytz>=2024.1
+aioconsole>=0.7.0

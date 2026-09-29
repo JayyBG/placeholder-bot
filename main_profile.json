@@ -1,0 +1,8 @@
+{
+    "_comment": "Mirror the main client's matchmaking attributes. Values here override MM_* env defaults. Dynamic per-ticket keys (BuildId, LinkCode, Region, SocialPartyId, SubRegion, PlaylistVersion) are ignored. Use null to remove an attribute the client omits.",
+    "attributes": {
+        "/Fortnite.com/Matchmaking:Ranked": "Ranked",
+        "/Fortnite.com/Matchmaking:SquadFill": null,
+        "/Fortnite.com/Matchmaking:Microphone": "Disabled"
+    }
+}
