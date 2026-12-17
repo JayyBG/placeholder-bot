@@ -177,6 +177,46 @@ async def _v2_refresh(http, refresh_token, basic_token, *, proxy=None):
         return body
 
 
+ACCOUNT_EXCHANGE_URL = "https://account-public-service-prod.ol.epicgames.com/account/api/oauth/exchange"
+ACCOUNT_OAUTH_URL = "https://account-public-service-prod.ol.epicgames.com/account/api/oauth/token"
+FORTNITE_BASIC_TOKEN = os.getenv("FORTNITE_BASIC_TOKEN",
+    "M2Y2OWU1NmM3NjQ5NDkyYzhjYzI5ZjFhZjA4YThhMTI6"
+    "YjUxZWU5Y2IxMjIzNGY1MGE2OWVmYTY3ZWY1MzgxMmU=")
+
+
+async def _v2_to_fortnite_bearer(http, v2_access_token, *, proxy=None):
+    """Exchange a v2 account access_token for an eg1~ Fortnite bearer."""
+    try:
+        async with http.get(ACCOUNT_EXCHANGE_URL, headers={
+            "Authorization": f"Bearer {v2_access_token}",
+        }, proxy=proxy) as r:
+            eb = await r.json(content_type=None)
+            if r.status != 200:
+                print(f"[XBL] exchange code failed: {eb}")
+                return None
+            code = eb.get("code")
+            if not code:
+                return None
+
+        async with http.post(ACCOUNT_OAUTH_URL, data={
+            "grant_type": "exchange_code",
+            "exchange_code": code,
+        }, headers={
+            "Authorization": f"Basic {FORTNITE_BASIC_TOKEN}",
+            "Content-Type": "application/x-www-form-urlencoded",
+        }, proxy=proxy) as r:
+            tb = await r.json(content_type=None)
+            if r.status != 200:
+                print(f"[XBL] fortnite bearer exchange failed: {tb}")
+                return None
+            token = tb.get("access_token", "")
+            print(f"[XBL] fortnite bearer obtained: eg1={'yes' if token.startswith('eg1~') else 'no'} len={len(token)}")
+            return token
+    except Exception as exc:
+        print(f"[XBL] _v2_to_fortnite_bearer error: {exc}")
+        return None
+
+
 # ---- public API for lobby_bot -----------------------------------------------
 
 async def xbl_refresh_to_eos(http, *, account_id=None, proxy=None):
@@ -212,11 +252,14 @@ async def xbl_refresh_to_eos(http, *, account_id=None, proxy=None):
         http, epic_id_token=id_token, basic_token=EOS_BASIC_TOKEN,
         deployment_id=EOS_DEPLOYMENT_ID, proxy=proxy)
 
+    v2_access = body.get("access_token", "")
+    fortnite_bearer = await _v2_to_fortnite_bearer(http, v2_access, proxy=proxy)
+
     return EOSIdentity(
         access_token=eos.access_token,
         product_user_id=eos.product_user_id,
         expires_in=eos.expires_in,
-        fortnite_access_token=body.get("access_token", ""),
+        fortnite_access_token=fortnite_bearer or v2_access,
         epic_id_token=id_token,
     )
 
