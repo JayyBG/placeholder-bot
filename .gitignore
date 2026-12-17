@@ -9,6 +9,8 @@ refresh_tokens.json
 parties.json
 lobby_device_auth.json
 presets.json
+xbl_refresh.json
+captured_tokens.json
 
 # Backups
 *.bak
