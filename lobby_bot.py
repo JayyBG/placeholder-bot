@@ -586,7 +586,7 @@ class LobbyBot(commands.Cog):
     # v2 heartbeat poller
     # --------------------------------------------------------
 
-    async def _v2_heartbeat_loop(self, run: MMRun, account: Dict[str, str], token: str, ticket_id: str, stop_event: asyncio.Event) -> Optional[Dict[str, Any]]:
+    async def _v2_heartbeat_loop(self, run: MMRun, account: Dict[str, str], token: str, ticket_id: str, stop_event: asyncio.Event, interaction: discord.Interaction = None) -> Optional[Dict[str, Any]]:
         url = f"{MM_V2_BASE}/{MM_DEPLOYMENT_ID}/ticket/{ticket_id}/heartbeat"
         headers = {"Authorization": f"Bearer {token}", "User-Agent": FORTNITE_USER_AGENT, "Accept": "*/*"}
         short_id = account["accountId"][:8]
@@ -603,7 +603,8 @@ class LobbyBot(commands.Cog):
                     state = body.get("ticketState") if isinstance(body, dict) else None
 
                     if state == "MATCHMAKING":
-                        pass
+                        if interaction:
+                            await self.update_status(interaction, run)
                     else:
                         match_info = self._extract_match_from_heartbeat(body)
                         if match_info:
@@ -821,7 +822,7 @@ class LobbyBot(commands.Cog):
 
                     heartbeat_stop = asyncio.Event()
                     heartbeat_task = asyncio.create_task(
-                        self._v2_heartbeat_loop(run, account, eos_token, ticket["ticketId"], heartbeat_stop)
+                        self._v2_heartbeat_loop(run, account, eos_token, ticket["ticketId"], heartbeat_stop, interaction)
                     )
 
                     stop_task = asyncio.create_task(run.stop_event.wait())
