@@ -618,11 +618,16 @@ class LobbyBot(commands.Cog):
                 print(f"[MM HEARTBEAT] {short_id} error={exc}")
                 return None
 
-            try:
-                await asyncio.wait_for(stop_event.wait(), timeout=interval)
-                return None
-            except asyncio.TimeoutError:
-                continue
+            elapsed = 0.0
+            while elapsed < interval:
+                tick = min(5.0, interval - elapsed)
+                try:
+                    await asyncio.wait_for(stop_event.wait(), timeout=tick)
+                    return None
+                except asyncio.TimeoutError:
+                    elapsed += tick
+                    if interaction and elapsed < interval:
+                        await self.update_status(interaction, run)
         return None
 
     @staticmethod
