@@ -18,6 +18,7 @@ Each session (can do multiple accounts in one run):
     - Ctrl+C when done
     - Send captured_tokens.json to the bot owner
 """
+import asyncio
 import base64
 import json
 import os
@@ -180,7 +181,8 @@ def main():
     if existing:
         print(f"[*] {len(existing)} account(s) already in {OUTPUT_FILE}")
 
-    from mitmproxy.tools.main import mitmdump
+    from mitmproxy import options
+    from mitmproxy.tools.dump import DumpMaster
 
     print(f"[PROXY] listening on port {LISTEN_PORT}")
     print(f"[PROXY] make sure Windows proxy is set to 127.0.0.1:{LISTEN_PORT}")
@@ -188,14 +190,14 @@ def main():
     print(f"[PROXY] then launch Fortnite from Xbox app")
     print(f"[PROXY] Ctrl+C to stop\n")
 
-    addon = TokenCapture()
-    sys.argv = [
-        "mitmdump",
-        "--listen-port", str(LISTEN_PORT),
-        "--set", "console_eventlog_verbosity=warn",
-        "--set", "flow_detail=0",
-    ]
-    mitmdump(args=sys.argv[1:], extra=lambda o: [addon])
+    opts = options.Options(listen_port=LISTEN_PORT)
+    m = DumpMaster(opts, with_dumper=False)
+    m.addons.add(TokenCapture())
+
+    try:
+        asyncio.run(m.run())
+    except KeyboardInterrupt:
+        pass
 
 
 if __name__ == "__main__":
