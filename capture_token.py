@@ -190,12 +190,14 @@ def main():
     print(f"[PROXY] then launch Fortnite from Xbox app")
     print(f"[PROXY] Ctrl+C to stop\n")
 
-    opts = options.Options(listen_port=LISTEN_PORT)
-    m = DumpMaster(opts, with_dumper=False)
-    m.addons.add(TokenCapture())
+    async def _run_proxy():
+        opts = options.Options(listen_port=LISTEN_PORT)
+        m = DumpMaster(opts, with_dumper=False)
+        m.addons.add(TokenCapture())
+        await m.run()
 
     try:
-        asyncio.run(m.run())
+        asyncio.run(_run_proxy())
     except KeyboardInterrupt:
         pass
 
