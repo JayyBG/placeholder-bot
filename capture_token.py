@@ -128,8 +128,16 @@ class TokenCapture:
     def __init__(self):
         self.count = 0
 
+    def request(self, flow):
+        host = flow.request.pretty_host or ""
+        if "epicgames" in host or "epic" in host:
+            print(f"[DEBUG] >> {flow.request.method} {host}{flow.request.path[:80]}")
+
     def response(self, flow):
-        if TARGET_HOST not in (flow.request.pretty_host or ""):
+        host = flow.request.pretty_host or ""
+        if "epicgames" in host or "epic" in host:
+            print(f"[DEBUG] << {flow.response.status_code} {host}{flow.request.path[:80]}")
+        if TARGET_HOST not in host:
             return
         if TARGET_URL not in flow.request.path:
             return
